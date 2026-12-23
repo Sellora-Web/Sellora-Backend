@@ -1,0 +1,10 @@
+logging:
+  level:
+    com.sellora: DEBUG
+    org.flywaydb: INFO
+    org.springframework.security: INFO
+
+management:
+  endpoint:
+    health:
+      show-details: when_authorized

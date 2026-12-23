@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sellora-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sellora}
+      POSTGRES_USER: ${POSTGRES_USER:-sellora}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sellora_dev_password}
+      TZ: UTC
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - sellora_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sellora} -d ${POSTGRES_DB:-sellora}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  sellora_pg_data:
